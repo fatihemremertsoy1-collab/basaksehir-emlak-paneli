@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Başakşehir Satılık 1+1 / 2+1</title>
+  <title>İstanbul & Başakşehir Fırsat Emlak (≤4,5M TL)</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -369,28 +369,30 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="head-row">
-        <h1>Başakşehir 1+1 / 2+1 — En İyiden Sıralı</h1>
+        <h1>İstanbul &amp; Başakşehir Fırsatlar</h1>
         <span class="count" id="count"></span>
       </div>
+      <div class="chip-row" id="regionChips">
+        <button class="chip active" data-region="all">Tüm İstanbul (En İyiden)</button>
+        <button class="chip" data-region="basaksehir">Başakşehir</button>
+        <button class="chip" data-region="avrupa">Avrupa Fırsat</button>
+        <button class="chip" data-region="anadolu">Anadolu Fırsat</button>
+        <button class="chip" data-region="banka">Banka İhale</button>
+      </div>
       <div class="chip-row" id="primaryChips">
-        <button class="chip active" data-room="all">Tümü</button>
+        <button class="chip active" data-room="all">Tüm Odalar</button>
         <button class="chip" data-room="1+1">1+1</button>
         <button class="chip" data-room="2+1">2+1</button>
+        <button class="chip" data-room="3+1">3+1</button>
         <div class="sep"></div>
+        <button class="chip" data-price="4000000">≤ 4M</button>
         <button class="chip" data-price="4250000">≤ 4,25M</button>
         <button class="chip" data-price="4350000">≤ 4,35M</button>
         <button class="chip active" data-price="4550000">≤ 4,55M</button>
         <button class="chip" data-price="999999999">Hepsi</button>
-      </div>
-      <div class="chip-row" id="secondaryChips">
-        <button class="chip toggle active" id="btnHideRough">Varoş/Çeper Gizli ✓</button>
-        <button class="chip toggle active" id="btnHideTraps">Tuzaklar Gizli ✓</button>
         <div class="sep"></div>
-        <button class="chip active" data-src="all">Tüm Siteler</button>
-        <button class="chip" data-src="Sahibinden">Sahibinden</button>
-        <button class="chip" data-src="RE/MAX">RE/MAX</button>
-        <button class="chip" data-src="Hepsiemlak">Hepsiemlak</button>
-        <button class="chip" data-src="Emlakjet">Emlakjet</button>
+        <button class="chip toggle active" id="btnHideRough">Varoş Gizli ✓</button>
+        <button class="chip toggle active" id="btnHideTraps">Tuzak Gizli ✓</button>
       </div>
     </div>
   </header>
@@ -421,9 +423,9 @@
     const fmt = (n) => new Intl.NumberFormat('tr-TR').format(n) + ' TL';
 
     const state = {
+      region: 'all',
       room: 'all',
       maxPrice: 4550000,
-      source: 'all',
       hideRough: true,
       hideTraps: true
     };
@@ -475,8 +477,8 @@
 
       const rows = d.listings
         .filter(x => {
+          if (state.region !== 'all' && x.region !== state.region) return false;
           if (state.room !== 'all' && x.rooms !== state.room) return false;
-          if (state.source !== 'all' && x.source !== state.source) return false;
           if (x.price > state.maxPrice) return false;
           if (state.hideRough && x.isRoughArea) return false;
           if (state.hideTraps && x.isTrap) return false;
@@ -566,6 +568,14 @@
     }
 
     // Bind chips
+    document.querySelectorAll('[data-region]').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('[data-region]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.region = btn.dataset.region;
+        render();
+      };
+    });
     document.querySelectorAll('[data-room]').forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll('[data-room]').forEach(b => b.classList.remove('active'));
@@ -582,27 +592,19 @@
         render();
       };
     });
-    document.querySelectorAll('[data-src]').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('[data-src]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.source = btn.dataset.src;
-        render();
-      };
-    });
 
     const btnRough = document.getElementById('btnHideRough');
     btnRough.onclick = () => {
       state.hideRough = !state.hideRough;
       btnRough.classList.toggle('active', state.hideRough);
-      btnRough.textContent = state.hideRough ? 'Varoş/Çeper Gizli ✓' : 'Varoş/Çeper Açık';
+      btnRough.textContent = state.hideRough ? 'Varoş Gizli ✓' : 'Varoş Açık';
       render();
     };
     const btnTraps = document.getElementById('btnHideTraps');
     btnTraps.onclick = () => {
       state.hideTraps = !state.hideTraps;
       btnTraps.classList.toggle('active', state.hideTraps);
-      btnTraps.textContent = state.hideTraps ? 'Tuzaklar Gizli ✓' : 'Tuzaklar Açık';
+      btnTraps.textContent = state.hideTraps ? 'Tuzak Gizli ✓' : 'Tuzak Açık';
       render();
     };
 
