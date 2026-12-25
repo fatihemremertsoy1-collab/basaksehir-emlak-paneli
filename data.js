@@ -1,19 +1,19 @@
 window.EMLAK_DATA = {
-  "updatedAt": "2026-12-25 21:18",
+  "updatedAt": "2026-12-25 21:24",
   "budgetTarget": "SADECE ≤10 Yaş · Asansörlü · Avrupa (Başakşehir & Doğusu) + Anadolu (Kadıköy/Üsküdar/Ümraniye)",
   "sources": [
     {
       "id": "clean",
-      "name": "Aktif Filtre: ≤10 Yaş + Asansörlü + Hedef İlçeler",
+      "name": "Aktif Filtre: ≤10 Yaş + Asansörlü + Hedef İlçeler (18 İlan)",
       "status": "done"
-    },
-    {
-      "id": "scan",
-      "name": "Bağcılar/Bahçelievler/GOP/Anadolu Yeni Taramalar",
-      "status": "running"
     }
   ],
   "floorPrices": [
+    {
+      "neighborhood": "Şişli · Gaziosmanpaşa (≤10 Yaş + Asansörlü)",
+      "onePlusOne": "3.950.000–4.450.000 TL (Gülbahar / GOP Merkez 0-1 yaş)",
+      "twoPlusOne": "4.500.000 TL (Mecidiyeköy 5 yaş / Kuştepe Kat Mülkiyeti)"
+    },
     {
       "neighborhood": "Kadıköy · Üsküdar · Ümraniye (≤10 Yaş + Asansörlü)",
       "onePlusOne": "Ümraniye 5,39M–6,25M · Üsküdar 4,6M (Bahçe) / 6,4M (Normal) · Kadıköy 6M+",
@@ -32,8 +32,66 @@ window.EMLAK_DATA = {
   ],
   "listings": [
     {
-      "id": "ej-20214632",
+      "id": "ej-19722654",
       "rankScore": 1,
+      "region": "merkez_avrupa",
+      "maxAge": 5,
+      "hasElevator": true,
+      "source": "Emlakjet",
+      "title": "Şişli Gülbahar (Mecidiyeköy/Trump Yanı) — 5 Yaş, Kapalı Otoparklı, 65 m² Net 1+1",
+      "neighborhood": "Şişli · Gülbahar (Mecidiyeköy Dibi)",
+      "siteName": "6 Katlı Modern Bina (Asansör + Kapalı Otopark)",
+      "rooms": "1+1",
+      "price": 4250000,
+      "grossM2": 70,
+      "netM2": 65,
+      "floor": "1. Kat / 6",
+      "buildingAge": "5 yaş",
+      "deedCredit": "Kat İrtifaklı · Krediye Uygun · Kiracılı (30.000 TL) · Full Eşyalı · Kapalı Mutfak",
+      "visualCheck": "approved",
+      "visualNote": "BEN OLSAM #1: 4,25M bütçede Şişli merkez, 5 yaşında (2018 yönetmeliği!), ASANSÖRLÜ + KAPALI OTOPARKLI, 65 m² net ayrı mutfaklı, ferah eşyalı ve 30 bin TL kira getirili. Kontrol: Kat İrtifakı/iskan durumu ve kiracı kontratı doğrulanmalı.",
+      "isTrap": false,
+      "isRoughArea": false,
+      "url": "https://www.emlakjet.com/ilan/novas-dan-30bin-hazir-kiracili-full-esya-hediyeli-cadde-yakini-19722654",
+      "photos": [
+        "images/ej-19722654-1.jpg",
+        "images/ej-19722654-2.jpg",
+        "images/ej-19722654-3.jpg",
+        "images/ej-19722654-4.jpg"
+      ]
+    },
+    {
+      "id": "ej-20002698",
+      "rankScore": 2,
+      "region": "merkez_avrupa",
+      "maxAge": 5,
+      "hasElevator": true,
+      "source": "Emlakjet",
+      "title": "Şişli Mecidiyeköy — 5 Yaşında, Asansörlü, 65 m² Net 2+1 (40 bin TL Kiracılı)",
+      "neighborhood": "Şişli · Mecidiyeköy (Metro/Metrobüs Yakını)",
+      "siteName": "7 Katlı Bina (Asansörlü, Aidat 250 TL)",
+      "rooms": "2+1",
+      "price": 4500000,
+      "grossM2": 68,
+      "netM2": 65,
+      "floor": "1. Kat / 7",
+      "buildingAge": "5 yaş",
+      "deedCredit": "Kat İrtifaklı · Krediye Uygun · Kiracılı (40.000 TL) · Eşyalı",
+      "visualCheck": "approved",
+      "visualNote": "BEN OLSAM #2: Mecidiyeköy göbeğinde 5 yaşında, ASANSÖRLÜ, temiz modern 2+1 (65 m² net), 250 TL aidat ve 40 bin TL kira (gerçekse çok yüksek getiri). Eksisi: Site değil yoğun sokak binası, balkonsuz, kiracılı ve Kat İrtifakı teyidi şart.",
+      "isTrap": false,
+      "isRoughArea": false,
+      "url": "https://www.emlakjet.com/ilan/acil40-000kiracilimetro-bus-13dkeminev-uygarac-taks-20002698",
+      "photos": [
+        "images/ej-20002698-1.jpg",
+        "images/ej-20002698-2.jpg",
+        "images/ej-20002698-3.jpg",
+        "images/ej-20002698-4.jpg"
+      ]
+    },
+    {
+      "id": "ej-20214632",
+      "rankScore": 3,
       "region": "kagithane_eyup",
       "safeCentral": true,
       "source": "Emlakjet",
@@ -63,7 +121,7 @@ window.EMLAK_DATA = {
     },
     {
       "id": "remax-P36610208",
-      "rankScore": 2,
+      "rankScore": 4,
       "region": "kagithane_eyup",
       "safeCentral": true,
       "source": "RE/MAX",
@@ -92,6 +150,35 @@ window.EMLAK_DATA = {
       "hasElevator": true
     },
     {
+      "id": "ej-19644561",
+      "rankScore": 5,
+      "region": "merkez_avrupa",
+      "maxAge": 0,
+      "hasElevator": true,
+      "source": "Emlakjet",
+      "title": "Gaziosmanpaşa Merkez — SIFIR (0 Yaş), BOŞ, Kat Mülkiyetli, Balkonlu 65 m² Net 1+1",
+      "neighborhood": "Gaziosmanpaşa · Merkez (Meydan 5 Dk)",
+      "siteName": "3 Katlı Sıfır Köşe Bina (Asansörlü)",
+      "rooms": "1+1",
+      "price": 4390000,
+      "grossM2": 70,
+      "netM2": 65,
+      "floor": "2. Kat / 3",
+      "buildingAge": "0 (Sıfır)",
+      "deedCredit": "Kat Mülkiyetli · Krediye Uygun · BOŞ · Balkonlu",
+      "visualCheck": "approved",
+      "visualNote": "SIFIR & AZ KATLI (3 KAT) TERCİHİ: 0 yaşında, 2/3. kat az katlı köşe bina, ASANSÖRLÜ, gerçek balkonlu, 65 m² net, BOŞ ve Kat Mülkiyetli. Eksisi: Site değil ve 4,39M biraz yüksek — pazarlık yapılmalı.",
+      "isTrap": false,
+      "isRoughArea": false,
+      "url": "https://www.emlakjet.com/ilan/seref-emlak-satilik-daire-5-150-000-tl-19644561",
+      "photos": [
+        "images/ej-19644561-1.jpg",
+        "images/ej-19644561-2.jpg",
+        "images/ej-19644561-3.jpg",
+        "images/ej-19644561-4.jpg"
+      ]
+    },
+    {
       "id": "sh-1355922629",
       "photos": [
         "images/sh-1355922629-1.jpg",
@@ -99,7 +186,7 @@ window.EMLAK_DATA = {
         "images/sh-1355922629-3.jpg",
         "images/sh-1355922629-4.jpg"
       ],
-      "rankScore": 3,
+      "rankScore": 6,
       "region": "basaksehir",
       "source": "Sahibinden",
       "title": "[4,5M EŞİK] Bahçekent Emlak Konutları 15. Kat Açık Manzara 1+1",
@@ -123,7 +210,7 @@ window.EMLAK_DATA = {
     },
     {
       "id": "ej-18927778",
-      "rankScore": 4,
+      "rankScore": 7,
       "region": "kagithane_eyup",
       "safeCentral": true,
       "source": "Emlakjet",
@@ -159,7 +246,7 @@ window.EMLAK_DATA = {
         "images/sh-1141716038-3.jpg",
         "images/sh-1141716038-4.jpg"
       ],
-      "rankScore": 5,
+      "rankScore": 8,
       "region": "basaksehir",
       "source": "Sahibinden",
       "title": "Başakşehir Bahçeşehir 2. Kısım — 1 Yaşında BOŞ Havuzlu Site 1+1",
@@ -189,7 +276,7 @@ window.EMLAK_DATA = {
         "images/sh-1295992524-3.jpg",
         "images/sh-1295992524-4.jpg"
       ],
-      "rankScore": 6,
+      "rankScore": 9,
       "region": "basaksehir",
       "source": "Sahibinden",
       "title": "Maximoon Evleri — 107 m² Net Kapalı Mutfak BOŞ 2+1",
@@ -212,8 +299,66 @@ window.EMLAK_DATA = {
       "hasElevator": true
     },
     {
+      "id": "ej-19535507",
+      "rankScore": 10,
+      "region": "merkez_avrupa",
+      "maxAge": 10,
+      "hasElevator": true,
+      "source": "Emlakjet",
+      "title": "Şişli Kuştepe — Kat Mülkiyetli, 4. Kat Ara Kat, Asansörlü 2+1 (65 m² Net)",
+      "neighborhood": "Şişli · Kuştepe",
+      "siteName": "6 Katlı Bina (Asansörlü)",
+      "rooms": "2+1",
+      "price": 4500000,
+      "grossM2": 70,
+      "netM2": 65,
+      "floor": "4. Kat / 6",
+      "buildingAge": "6-10 yaş",
+      "deedCredit": "Kat Mülkiyetli (İskanlı) · Krediye Uygun · Kiracılı (20.000 TL)",
+      "visualCheck": "caution",
+      "visualNote": "İçi temiz, 4. kat aydınlık, Kat Mülkiyetli & asansörlü 2+1. Eksisi: Kuştepe sokak dokusu (herkese uymaz), yatak odası dar, balkonsuz ve 20 bin TL düşük kiracılı.",
+      "isTrap": false,
+      "isRoughArea": false,
+      "url": "https://www.emlakjet.com/ilan/para-dan-iskanli-21-ara-kat-merkezi-konum-sinirsiz-kredi-19535507",
+      "photos": [
+        "images/ej-19535507-1.jpg",
+        "images/ej-19535507-2.jpg",
+        "images/ej-19535507-3.jpg",
+        "images/ej-19535507-4.jpg"
+      ]
+    },
+    {
+      "id": "ej-20098648",
+      "rankScore": 11,
+      "region": "merkez_avrupa",
+      "maxAge": 10,
+      "hasElevator": true,
+      "source": "Emlakjet",
+      "title": "Şişli Gülbahar — 3,95M TL, BOŞ & Eşyalı, Teraslı Çatı Katı 1+1",
+      "neighborhood": "Şişli · Gülbahar",
+      "siteName": "6 Katlı Bina (Asansörlü)",
+      "rooms": "1+1",
+      "price": 3950000,
+      "grossM2": 55,
+      "netM2": 50,
+      "floor": "6. Kat / 6 (Çatı/Teras)",
+      "buildingAge": "6-10 yaş",
+      "deedCredit": "Kat Mülkiyetli · Krediye Uygun · BOŞ (Eşyalı)",
+      "visualCheck": "caution",
+      "visualNote": "Şişli'de 4M altında Kat Mülkiyetli, asansörlü, BOŞ + eşyalı, açık teraslı. Eksisi: Fotoğraflarda mutfak/salon üstünde belirgin eğimli çatı tavanı var — yükseklik ve izolasyon kontrol edilmeli.",
+      "isTrap": false,
+      "isRoughArea": false,
+      "url": "https://www.emlakjet.com/ilan/gulbahar-da-yeni-binada-terasli8-yilda-amortieminevime-uygunarac-takasli-20098648",
+      "photos": [
+        "images/ej-20098648-1.jpg",
+        "images/ej-20098648-2.jpg",
+        "images/ej-20098648-3.jpg",
+        "images/ej-20098648-4.jpg"
+      ]
+    },
+    {
       "id": "cb-379754",
-      "rankScore": 7,
+      "rankScore": 12,
       "region": "kagithane_eyup",
       "safeCentral": true,
       "source": "Coldwell Banker",
@@ -243,7 +388,7 @@ window.EMLAK_DATA = {
     },
     {
       "id": "remax-P51365134",
-      "rankScore": 8,
+      "rankScore": 13,
       "region": "kagithane_eyup",
       "safeCentral": true,
       "source": "RE/MAX",
@@ -272,6 +417,35 @@ window.EMLAK_DATA = {
       "hasElevator": true
     },
     {
+      "id": "ej-20083182",
+      "rankScore": 14,
+      "region": "merkez_avrupa",
+      "maxAge": 1,
+      "hasElevator": true,
+      "source": "Emlakjet",
+      "title": "Gaziosmanpaşa Barbaros — 2025 (1 Yaş), Taşköprü Tramvay Dibi BOŞ 1+1",
+      "neighborhood": "Gaziosmanpaşa · Barbaros Hayrettin Paşa",
+      "siteName": "4 Katlı Yeni Bina (Asansörlü, Yerden Isıtma)",
+      "rooms": "1+1",
+      "price": 4450000,
+      "grossM2": 52,
+      "netM2": 40,
+      "floor": "1. Kat / 4",
+      "buildingAge": "1 yaş (2025)",
+      "deedCredit": "Kat İrtifaklı · Krediye Uygun · BOŞ",
+      "visualCheck": "caution",
+      "visualNote": "2025 yapımı yerden ısıtmalı sıfır ayarında BOŞ 1+1, tramvaya 2-3 dk. Eksisi: 40 m² net için 4,45M pahalı, dar sokak ve salonda açık kombi/boru görünümü var.",
+      "isTrap": false,
+      "isRoughArea": false,
+      "url": "https://www.emlakjet.com/ilan/taskopru-tramvayin-dibinde-sifir-binada-firsat-11-arakat-daire-20083182",
+      "photos": [
+        "images/ej-20083182-1.jpg",
+        "images/ej-20083182-2.jpg",
+        "images/ej-20083182-3.jpg",
+        "images/ej-20083182-4.jpg"
+      ]
+    },
+    {
       "id": "he-75964-3158",
       "photos": [
         "images/he-75964-3158-1.jpg",
@@ -279,7 +453,7 @@ window.EMLAK_DATA = {
         "images/he-75964-3158-3.jpg",
         "images/he-75964-3158-4.jpg"
       ],
-      "rankScore": 9,
+      "rankScore": 15,
       "region": "basaksehir",
       "source": "Hepsiemlak",
       "title": "Bahçeşehir 2. Kısım Köşe Konumlu 1+1 Havuzlu Modern Site (4M)",
@@ -303,7 +477,7 @@ window.EMLAK_DATA = {
     },
     {
       "id": "ej-19081794",
-      "rankScore": 10,
+      "rankScore": 16,
       "region": "kagithane_eyup",
       "safeCentral": true,
       "source": "Emlakjet",
@@ -333,7 +507,7 @@ window.EMLAK_DATA = {
     },
     {
       "id": "ej-19595879",
-      "rankScore": 11,
+      "rankScore": 17,
       "region": "kagithane_eyup",
       "safeCentral": true,
       "source": "Emlakjet",
@@ -369,7 +543,7 @@ window.EMLAK_DATA = {
         "images/he-72595-3380-3.jpg",
         "images/he-72595-3380-4.jpg"
       ],
-      "rankScore": 12,
+      "rankScore": 18,
       "region": "basaksehir",
       "source": "Hepsiemlak",
       "title": "Bahçeşehir 2. Kısım 14. Kat 1+1 Rezidans Kule (3,4M)",
