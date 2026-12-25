@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Başakşehir Satılık (4M–4.25M TL)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #fff;
+      color: #111;
+      margin: 0;
+      padding: 20px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    h1 { font-size: 20px; margin: 0 0 4px 0; }
+    .meta { color: #555; font-size: 13px; margin-bottom: 14px; }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 0;
+      border-top: 1px solid #ddd;
+      border-bottom: 1px solid #ddd;
+      margin-bottom: 16px;
+    }
+    select, button {
+      padding: 5px 8px;
+      font-size: 13px;
+      border: 1px solid #bbb;
+      background: #fff;
+      color: #111;
+    }
+    button { cursor: pointer; background: #f5f5f5; }
+    button:hover { background: #eaeaea; }
+    label { font-size: 13px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+    .count { margin-left: auto; color: #555; font-size: 13px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f5f5f5; font-size: 12px; color: #333; white-space: nowrap; }
+    tr.ok { background: #f3fbf5; }
+    tr.trap { color: #777; background: #fafafa; }
+    .price { font-weight: bold; white-space: nowrap; }
+    .link { color: #0b57d0; text-decoration: none; white-space: nowrap; font-weight: bold; }
+    .link:hover { text-decoration: underline; }
+    .sub { color: #555; font-size: 12px; display: block; margin-top: 2px; }
+    h2 { font-size: 15px; margin: 20px 0 8px 0; }
+    .empty { padding: 20px; border: 1px solid #ddd; color: #555; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Başakşehir Satılık 1+1 / 2+1 — En İyiden Sıralı Liste</h1>
+    <div class="meta" id="meta"></div>
+
+    <div class="bar">
+      <select id="room">
+        <option value="all">Oda: Tümü</option>
+        <option value="1+1">1+1</option>
+        <option value="2+1">2+1</option>
+      </select>
+      <select id="source">
+        <option value="all">Site: Tümü</option>
+      </select>
+      <select id="maxPrice">
+        <option value="4250000">≤ 4.250.000 TL</option>
+        <option value="4350000">≤ 4.350.000 TL</option>
+        <option value="4550000" selected>≤ 4.550.000 TL (4,5M Eşik Dahil)</option>
+        <option value="999999999">Tümü</option>
+      </select>
+      <label><input type="checkbox" id="hideRough" checked /> Varoş/Çeper Gizle</label>
+      <label><input type="checkbox" id="hideTraps" checked /> Tuzakları Gizle</label>
+      <button id="refresh">Yenile</button>
+      <span class="count" id="count"></span>
+    </div>
+
+    <div id="tableWrap"></div>
+
+    <h2>Merkez / Düzenli Mahalle Taban Fiyatları</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Mahalle</th>
+          <th>1+1 En Düşük</th>
+          <th>2+1 En Düşük</th>
+          <th>Kaynak</th>
+        </tr>
+      </thead>
+      <tbody id="floors"></tbody>
+    </table>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const fmt = (n) => new Intl.NumberFormat('tr-TR').format(n) + ' TL';
+
+    function rank(x) {
+      if (x.rankScore != null) return x.rankScore;
+      if (x.visualCheck === 'approved') return 10;
+      if (!x.isTrap && !x.isRoughArea && x.tier === 'clean') return 20;
+      if (!x.isTrap && !x.isRoughArea) return 30;
+      if (!x.isTrap) return 50;
+      return 90;
+    }
+
+    function render() {
+      const d = window.EMLAK_DATA;
+      if (!d) return;
+
+      const statusText = d.sources.map(s => `${s.name}: ${s.status === 'done' ? 'Bitti' : 'Taranıyor'}`).join(' | ');
+      document.getElementById('meta').textContent = `Güncelleme: ${d.updatedAt} — ${statusText}`;
+
+      const srcSel = document.getElementById('source');
+      const curSrc = srcSel.value;
+      const srcs = [...new Set(d.listings.map(i => i.source))];
+      srcSel.innerHTML = `<option value="all">Site: Tümü</option>` + srcs.map(s => `<option value="${s}">${s}</option>`).join('');
+      if ([...srcSel.options].some(o => o.value === curSrc)) srcSel.value = curSrc;
+
+      const room = document.getElementById('room').value;
+      const source = srcSel.value;
+      const maxPrice = Number(document.getElementById('maxPrice').value);
+      const hideRough = document.getElementById('hideRough').checked;
+      const hideTraps = document.getElementById('hideTraps').checked;
+
+      const rows = d.listings
+        .filter(x => {
+          if (room !== 'all' && x.rooms !== room) return false;
+          if (source !== 'all' && x.source !== source) return false;
+          if (x.price > maxPrice) return false;
+          if (hideRough && x.isRoughArea) return false;
+          if (hideTraps && x.isTrap) return false;
+          return true;
+        })
+        .sort((a, b) => {
+          const r = rank(a) - rank(b);
+          return r !== 0 ? r : a.price - b.price;
+        });
+
+      document.getElementById('count').textContent = `${rows.length} / ${d.listings.length} ilan`;
+
+      const wrap = document.getElementById('tableWrap');
+      if (!rows.length) {
+        wrap.innerHTML = `<div class="empty">Bu filtrede ilan yok. "Varoş/Çeper Gizle"yi kaldırabilir veya Sahibinden sonuçları gelince Yenile'ye basabilirsin.</div>`;
+      } else {
+        wrap.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Fiyat</th>
+                <th>Oda</th>
+                <th>m²</th>
+                <th>Mahalle / Site</th>
+                <th>Kat / Yaş</th>
+                <th>Bina &amp; Durum Yorumu</th>
+                <th>Site</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map((x, idx) => {
+                const m2 = x.grossM2 ? (x.netM2 ? `${x.grossM2}/${x.netM2}` : `${x.grossM2}`) : '-';
+                const cls = x.visualCheck === 'approved' ? 'ok' : (x.isTrap ? 'trap' : '');
+                return `
+                  <tr class="${cls}">
+                    <td>${idx + 1}</td>
+                    <td class="price">${fmt(x.price)}</td>
+                    <td>${x.rooms}</td>
+                    <td>${m2}</td>
+                    <td><strong>${x.neighborhood}</strong><span class="sub">${x.siteName || x.title}</span></td>
+                    <td>${x.floor || '-'}<span class="sub">${x.buildingAge || ''}</span></td>
+                    <td>${x.visualNote || ''}<span class="sub">${x.deedCredit || ''}</span></td>
+                    <td>${x.source}</td>
+                    <td><a class="link" href="${x.url}" target="_blank" rel="noopener noreferrer">Aç ↗</a></td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+
+      document.getElementById('floors').innerHTML = (d.floorPrices || []).map(f => `
+        <tr>
+          <td><strong>${f.neighborhood}</strong></td>
+          <td>${f.onePlusOne}</td>
+          <td>${f.twoPlusOne}</td>
+          <td>${f.source}</td>
+        </tr>
+      `).join('');
+    }
+
+    ['room', 'source', 'maxPrice', 'hideRough', 'hideTraps'].forEach(id => {
+      document.getElementById(id).addEventListener('change', render);
+    });
+
+    document.getElementById('refresh').addEventListener('click', () => {
+      const old = document.querySelector('script[data-dyn]');
+      if (old) old.remove();
+      const s = document.createElement('script');
+      s.src = 'data.js?t=' + Date.now();
+      s.dataset.dyn = '1';
+      s.onload = render;
+      document.body.appendChild(s);
+    });
+
+    render();
+  </script>
+</body>
+</html>
