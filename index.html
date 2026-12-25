@@ -2,205 +2,417 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Başakşehir Satılık (4M–4.25M TL)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Başakşehir Satılık 1+1 / 2+1</title>
   <style>
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      background: #fff;
-      color: #111;
       margin: 0;
-      padding: 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f2f4f7;
+      color: #111827;
       font-size: 14px;
       line-height: 1.45;
     }
-    .wrap { max-width: 1200px; margin: 0 auto; }
-    h1 { font-size: 20px; margin: 0 0 4px 0; }
-    .meta { color: #555; font-size: 12px; margin-bottom: 12px; }
-    .bar {
+
+    /* Header & Sticky Filter Bar */
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 14px 16px 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner { max-width: 1080px; margin: 0 auto; }
+    .head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .count {
+      font-size: 12px;
+      font-weight: 600;
+      color: #4b5563;
+      white-space: nowrap;
+    }
+
+    /* Filter chips */
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 6px;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .chip-row + .chip-row { padding-bottom: 2px; }
+
+    .chip {
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: #374151;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+    .chip.active {
+      background: #111827;
+      color: #fff;
+      border-color: #111827;
+    }
+    .chip.toggle.active {
+      background: #eef2ff;
+      color: #1e40af;
+      border-color: #93c5fd;
+    }
+    .sep {
+      width: 1px;
+      background: #e5e7eb;
+      margin: 2px 2px;
+      flex: 0 0 1px;
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 12px 40px;
+    }
+    .meta {
+      font-size: 12px;
+      color: #6b7280;
+      margin: 0 2px 12px;
+    }
+
+    /* Listing Card */
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card.approved { border-color: #86efac; }
+    .card.trap { opacity: 0.78; }
+
+    /* Photo Carousel */
+    .media {
+      position: relative;
+      background: #e5e7eb;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      flex-shrink: 0;
+    }
+    .carousel {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .carousel::-webkit-scrollbar { display: none; }
+    .carousel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      cursor: zoom-in;
+      display: block;
+    }
+    .no-photo {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6b7280;
+      font-size: 13px;
+    }
+    .rank-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(17, 24, 39, 0.86);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .src-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #111827;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .photo-count {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      background: rgba(17, 24, 39, 0.78);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    /* Card Content */
+    .body {
+      padding: 13px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .price {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #111827;
+    }
+    .room-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f3f4f6;
+      color: #111827;
+    }
+    .loc {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+    .site-sub {
+      font-weight: 500;
+      color: #4b5563;
+      display: block;
+      font-size: 13px;
+      margin-top: 1px;
+    }
+    .specs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      padding: 10px 0;
-      border-top: 1px solid #ddd;
-      border-bottom: 1px solid #ddd;
-      margin-bottom: 14px;
+      gap: 6px;
+      font-size: 12px;
+      color: #374151;
     }
-    select, button {
-      padding: 7px 10px;
-      font-size: 14px;
-      border: 1px solid #bbb;
-      border-radius: 4px;
-      background: #fff;
-      color: #111;
+    .spec-chip {
+      background: #f3f4f6;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-weight: 600;
     }
-    button { cursor: pointer; background: #f3f3f3; font-weight: 600; }
-    button:hover { background: #e8e8e8; }
-    label { font-size: 13px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
-    label input { width: 16px; height: 16px; }
-    .count { margin-left: auto; color: #555; font-size: 13px; font-weight: 600; }
-
-    .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 24px;
+    .note {
+      font-size: 13px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: #f9fafb;
+      border-left: 3px solid #9ca3af;
+      color: #1f2937;
     }
-    th, td {
-      border: 1px solid #ddd;
-      padding: 8px 9px;
-      text-align: left;
-      vertical-align: top;
+    .note.approved { background: #f0fdf4; border-left-color: #16a34a; }
+    .note.caution { background: #fffbeb; border-left-color: #d97706; }
+    .note.rejected { background: #fef2f2; border-left-color: #dc2626; }
+    .deed {
+      font-size: 12px;
+      color: #4b5563;
     }
-    th { background: #f5f5f5; font-size: 12px; color: #333; white-space: nowrap; }
-    tr.ok { background: #f3fbf5; }
-    tr.trap { color: #777; background: #fafafa; }
-    .price { font-weight: 700; white-space: nowrap; }
-    .link {
-      display: inline-block;
-      color: #0b57d0;
+    .cta {
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .cta a {
+      display: block;
+      text-align: center;
+      background: #111827;
+      color: #fff;
       text-decoration: none;
-      white-space: nowrap;
       font-weight: 700;
+      font-size: 14px;
+      padding: 11px 14px;
+      border-radius: 9px;
     }
-    .link:hover { text-decoration: underline; }
-    .sub { color: #555; font-size: 12px; display: block; margin-top: 2px; }
-    h2 { font-size: 15px; margin: 20px 0 8px 0; }
-    .empty { padding: 18px; border: 1px solid #ddd; color: #555; }
+    .cta a:active { background: #374151; }
 
-    /* Mobil görünüm: yatay kaydırmasız, düz liste */
-    @media (max-width: 768px) {
-      body { padding: 12px; font-size: 14px; }
-      h1 { font-size: 18px; }
-      .bar { gap: 8px; }
-      .bar select { flex: 1 1 calc(50% - 4px); font-size: 15px; padding: 8px; }
-      .bar button { flex: 1 1 100%; padding: 9px; font-size: 15px; }
-      .count { margin-left: 0; width: 100%; padding-top: 2px; }
+    /* Desktop Split Layout */
+    @media (min-width: 780px) {
+      .wrap { padding: 18px 16px 48px; }
+      .card { flex-direction: row; }
+      .media {
+        width: 360px;
+        aspect-ratio: auto;
+        min-height: 250px;
+      }
+      .body { padding: 16px 18px; }
+      .cta a { display: inline-block; padding: 9px 18px; }
+    }
 
-      table.listings thead { display: none; }
-      table.listings, table.listings tbody, table.listings tr, table.listings td {
-        display: block;
-        width: 100%;
-      }
-      table.listings tr {
-        border: 1px solid #ccc;
-        border-radius: 6px;
-        margin-bottom: 12px;
-        padding: 10px 12px;
-        background: #fff;
-      }
-      table.listings tr.ok { background: #f3fbf5; border-color: #9fd3ad; }
-      table.listings td {
-        border: none;
-        padding: 3px 0;
-      }
-      table.listings td[data-k="rank"] {
-        display: inline;
-        font-weight: 700;
-        color: #555;
-        margin-right: 6px;
-      }
-      table.listings td[data-k="price"] {
-        display: inline;
-        font-size: 17px;
-      }
-      table.listings td[data-k="room"],
-      table.listings td[data-k="m2"] {
-        display: inline-block;
-        margin: 4px 6px 4px 0;
-        padding: 2px 7px;
-        background: #f0f0f0;
-        border-radius: 4px;
-        font-size: 13px;
-        font-weight: 600;
-      }
-      table.listings td[data-k="loc"] { margin-top: 4px; font-size: 14px; }
-      table.listings td[data-k="floor"] { color: #333; font-size: 13px; }
-      table.listings td[data-k="note"] {
-        margin-top: 6px;
-        padding-top: 6px;
-        border-top: 1px solid #e5e5e5;
-        font-size: 13px;
-      }
-      table.listings td[data-k="src"] {
-        font-size: 12px;
-        color: #666;
-        margin-top: 4px;
-      }
-      table.listings td[data-k="link"] { margin-top: 8px; }
-      table.listings td[data-k="link"] .link {
-        display: block;
-        text-align: center;
-        padding: 10px;
-        background: #0b57d0;
-        color: #fff;
-        border-radius: 5px;
-        font-size: 14px;
-      }
+    /* Floor Prices */
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 26px 2px 10px;
+    }
+    .floors-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 10px;
+    }
+    .floor-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 13px;
+    }
+    .floor-card strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .floor-line { color: #374151; margin-top: 2px; }
+    .floor-line span { color: #6b7280; font-weight: 600; }
 
-      table.floors thead { display: none; }
-      table.floors, table.floors tbody, table.floors tr, table.floors td {
-        display: block;
-        width: 100%;
-      }
-      table.floors tr {
-        border: 1px solid #ddd;
-        border-radius: 6px;
-        padding: 8px 10px;
-        margin-bottom: 8px;
-      }
-      table.floors td { border: none; padding: 2px 0; font-size: 13px; }
-      table.floors td[data-label]::before {
-        content: attr(data-label) ": ";
-        font-weight: 700;
-        color: #444;
-      }
+    .empty {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 28px 16px;
+      text-align: center;
+      color: #6b7280;
+    }
+
+    /* Lightbox */
+    .lb {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+    .lb.open { display: flex; }
+    .lb img {
+      max-width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+    .lb-bar {
+      position: fixed;
+      top: 12px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .lb-btn {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lb-nav {
+      display: flex;
+      gap: 12px;
+      margin-top: 14px;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>Başakşehir Satılık 1+1 / 2+1 — En İyiden Sıralı</h1>
-    <div class="meta" id="meta"></div>
-
-    <div class="bar">
-      <select id="room">
-        <option value="all">Oda: Tümü</option>
-        <option value="1+1">1+1</option>
-        <option value="2+1">2+1</option>
-      </select>
-      <select id="source">
-        <option value="all">Site: Tümü</option>
-      </select>
-      <select id="maxPrice">
-        <option value="4250000">≤ 4.250.000 TL</option>
-        <option value="4350000">≤ 4.350.000 TL</option>
-        <option value="4550000" selected>≤ 4.550.000 TL (4,5M Dahil)</option>
-        <option value="999999999">Tümü</option>
-      </select>
-      <label><input type="checkbox" id="hideRough" checked /> Varoş/Çeper Gizle</label>
-      <label><input type="checkbox" id="hideTraps" checked /> Tuzakları Gizle</label>
-      <button id="refresh">Yenile</button>
-      <span class="count" id="count"></span>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="head-row">
+        <h1>Başakşehir 1+1 / 2+1 — En İyiden Sıralı</h1>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="chip-row" id="primaryChips">
+        <button class="chip active" data-room="all">Tümü</button>
+        <button class="chip" data-room="1+1">1+1</button>
+        <button class="chip" data-room="2+1">2+1</button>
+        <div class="sep"></div>
+        <button class="chip" data-price="4250000">≤ 4,25M</button>
+        <button class="chip" data-price="4350000">≤ 4,35M</button>
+        <button class="chip active" data-price="4550000">≤ 4,55M</button>
+        <button class="chip" data-price="999999999">Hepsi</button>
+      </div>
+      <div class="chip-row" id="secondaryChips">
+        <button class="chip toggle active" id="btnHideRough">Varoş/Çeper Gizli ✓</button>
+        <button class="chip toggle active" id="btnHideTraps">Tuzaklar Gizli ✓</button>
+        <div class="sep"></div>
+        <button class="chip active" data-src="all">Tüm Siteler</button>
+        <button class="chip" data-src="Sahibinden">Sahibinden</button>
+        <button class="chip" data-src="RE/MAX">RE/MAX</button>
+        <button class="chip" data-src="Hepsiemlak">Hepsiemlak</button>
+        <button class="chip" data-src="Emlakjet">Emlakjet</button>
+      </div>
     </div>
+  </header>
 
-    <div id="tableWrap" class="table-scroll"></div>
+  <main class="wrap">
+    <div class="meta" id="meta"></div>
+    <div class="list" id="list"></div>
 
-    <h2>Merkez / Düzenli Mahalle Taban Fiyatları</h2>
-    <div class="table-scroll">
-      <table class="floors">
-        <thead>
-          <tr>
-            <th>Mahalle</th>
-            <th>1+1 En Düşük</th>
-            <th>2+1 En Düşük</th>
-            <th>Kaynak</th>
-          </tr>
-        </thead>
-        <tbody id="floors"></tbody>
-      </table>
+    <h2 class="section-title">Merkez / Düzenli Mahalle Taban Fiyatları</h2>
+    <div class="floors-list" id="floors"></div>
+  </main>
+
+  <!-- Fullscreen Photo Viewer -->
+  <div class="lb" id="lb">
+    <div class="lb-bar">
+      <span id="lbCounter">1 / 1</span>
+      <button class="lb-btn" id="lbClose">Kapat ✕</button>
+    </div>
+    <img id="lbImg" src="" alt="İlan fotoğrafı" />
+    <div class="lb-nav">
+      <button class="lb-btn" id="lbPrev">← Önceki</button>
+      <button class="lb-btn" id="lbNext">Sonraki →</button>
     </div>
   </div>
 
@@ -208,10 +420,47 @@
   <script>
     const fmt = (n) => new Intl.NumberFormat('tr-TR').format(n) + ' TL';
 
+    const state = {
+      room: 'all',
+      maxPrice: 4550000,
+      source: 'all',
+      hideRough: true,
+      hideTraps: true
+    };
+
+    const lbState = { photos: [], idx: 0 };
+
+    function openLightbox(photos, idx) {
+      if (!photos || !photos.length) return;
+      lbState.photos = photos;
+      lbState.idx = idx;
+      updateLightbox();
+      document.getElementById('lb').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lb').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function updateLightbox() {
+      document.getElementById('lbImg').src = lbState.photos[lbState.idx];
+      document.getElementById('lbCounter').textContent = `${lbState.idx + 1} / ${lbState.photos.length}`;
+    }
+
+    document.getElementById('lbClose').onclick = closeLightbox;
+    document.getElementById('lb').onclick = (e) => { if (e.target.id === 'lb') closeLightbox(); };
+    document.getElementById('lbPrev').onclick = () => {
+      lbState.idx = (lbState.idx - 1 + lbState.photos.length) % lbState.photos.length;
+      updateLightbox();
+    };
+    document.getElementById('lbNext').onclick = () => {
+      lbState.idx = (lbState.idx + 1) % lbState.photos.length;
+      updateLightbox();
+    };
+
     function rank(x) {
       if (x.rankScore != null) return x.rankScore;
       if (x.visualCheck === 'approved') return 10;
-      if (!x.isTrap && !x.isRoughArea && x.tier === 'clean') return 20;
       if (!x.isTrap && !x.isRoughArea) return 30;
       if (!x.isTrap) return 50;
       return 90;
@@ -221,28 +470,16 @@
       const d = window.EMLAK_DATA;
       if (!d) return;
 
-      const statusText = d.sources.map(s => `${s.name}: ${s.status === 'done' ? 'Bitti' : 'Taranıyor'}`).join(' · ');
-      document.getElementById('meta').textContent = `Güncelleme: ${d.updatedAt} — ${statusText}`;
-
-      const srcSel = document.getElementById('source');
-      const curSrc = srcSel.value;
-      const srcs = [...new Set(d.listings.map(i => i.source))];
-      srcSel.innerHTML = `<option value="all">Site: Tümü</option>` + srcs.map(s => `<option value="${s}">${s}</option>`).join('');
-      if ([...srcSel.options].some(o => o.value === curSrc)) srcSel.value = curSrc;
-
-      const room = document.getElementById('room').value;
-      const source = srcSel.value;
-      const maxPrice = Number(document.getElementById('maxPrice').value);
-      const hideRough = document.getElementById('hideRough').checked;
-      const hideTraps = document.getElementById('hideTraps').checked;
+      document.getElementById('meta').textContent =
+        `Güncelleme: ${d.updatedAt} · Fotoğrafları sağa-sola kaydırabilir, dokunup büyütebilirsin.`;
 
       const rows = d.listings
         .filter(x => {
-          if (room !== 'all' && x.rooms !== room) return false;
-          if (source !== 'all' && x.source !== source) return false;
-          if (x.price > maxPrice) return false;
-          if (hideRough && x.isRoughArea) return false;
-          if (hideTraps && x.isTrap) return false;
+          if (state.room !== 'all' && x.rooms !== state.room) return false;
+          if (state.source !== 'all' && x.source !== state.source) return false;
+          if (x.price > state.maxPrice) return false;
+          if (state.hideRough && x.isRoughArea) return false;
+          if (state.hideTraps && x.isTrap) return false;
           return true;
         })
         .sort((a, b) => {
@@ -250,73 +487,124 @@
           return r !== 0 ? r : a.price - b.price;
         });
 
-      document.getElementById('count').textContent = `${rows.length} / ${d.listings.length} ilan`;
+      document.getElementById('count').textContent = `${rows.length} ilan`;
 
-      const wrap = document.getElementById('tableWrap');
+      const listEl = document.getElementById('list');
       if (!rows.length) {
-        wrap.innerHTML = `<div class="empty">Bu filtrede ilan yok.</div>`;
+        listEl.innerHTML = `<div class="empty">Bu filtrede ilan yok. Üstten fiyat eşiğini veya gizli filtreleri açabilirsin.</div>`;
       } else {
-        wrap.innerHTML = `
-          <table class="listings">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Fiyat</th>
-                <th>Oda</th>
-                <th>m²</th>
-                <th>Mahalle / Site</th>
-                <th>Kat / Yaş</th>
-                <th>Bina &amp; Durum Yorumu</th>
-                <th>Site</th>
-                <th>Link</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${rows.map((x, idx) => {
-                const m2 = x.grossM2 ? (x.netM2 ? `${x.grossM2}/${x.netM2} m²` : `${x.grossM2} m²`) : '-';
-                const cls = x.visualCheck === 'approved' ? 'ok' : (x.isTrap ? 'trap' : '');
-                return `
-                  <tr class="${cls}">
-                    <td data-k="rank">#${idx + 1}</td>
-                    <td data-k="price" class="price">${fmt(x.price)}</td>
-                    <td data-k="room">${x.rooms}</td>
-                    <td data-k="m2">${m2}</td>
-                    <td data-k="loc"><strong>${x.neighborhood}</strong><span class="sub">${x.siteName || x.title}</span></td>
-                    <td data-k="floor">${x.floor || '-'} · ${x.buildingAge || '-'}</td>
-                    <td data-k="note">${x.visualNote || ''}<span class="sub">${x.deedCredit || ''}</span></td>
-                    <td data-k="src">Kaynak: ${x.source}</td>
-                    <td data-k="link"><a class="link" href="${x.url}" target="_blank" rel="noopener noreferrer">İlana Git ↗</a></td>
-                  </tr>
-                `;
-              }).join('')}
-            </tbody>
-          </table>
-        `;
+        listEl.innerHTML = rows.map((x, i) => {
+          const photos = x.photos || [];
+          const m2 = x.grossM2 ? (x.netM2 ? `${x.grossM2}/${x.netM2} m²` : `${x.grossM2} m²`) : null;
+          const cardCls = x.visualCheck === 'approved' ? 'approved' : (x.isTrap ? 'trap' : '');
+          const noteCls = x.visualCheck === 'approved' ? 'approved' : (x.visualCheck === 'rejected' || x.isTrap ? 'rejected' : 'caution');
+
+          const mediaHtml = photos.length
+            ? `<div class="carousel" data-id="${x.id}">
+                ${photos.map((p, pi) => `<img src="${p}" loading="lazy" alt="${x.neighborhood}" data-id="${x.id}" data-pi="${pi}" />`).join('')}
+               </div>
+               <span class="photo-count" id="pc-${x.id}">1 / ${photos.length}</span>`
+            : `<div class="no-photo">Fotoğraf yüklenemedi</div>`;
+
+          return `
+            <article class="card ${cardCls}">
+              <div class="media">
+                ${mediaHtml}
+                <span class="rank-pill">#${i + 1}</span>
+                <span class="src-pill">${x.source}</span>
+              </div>
+              <div class="body">
+                <div class="price-row">
+                  <div class="price">${fmt(x.price)}</div>
+                  <span class="room-tag">${x.rooms}</span>
+                </div>
+                <div class="loc">
+                  ${x.neighborhood}
+                  <span class="site-sub">${x.siteName || x.title}</span>
+                </div>
+                <div class="specs">
+                  ${m2 ? `<span class="spec-chip">${m2}</span>` : ''}
+                  ${x.floor ? `<span class="spec-chip">${x.floor}</span>` : ''}
+                  ${x.buildingAge ? `<span class="spec-chip">${x.buildingAge}</span>` : ''}
+                </div>
+                <div class="note ${noteCls}">${x.visualNote || ''}</div>
+                <div class="deed">${x.deedCredit || ''}</div>
+                <div class="cta">
+                  <a href="${x.url}" target="_blank" rel="noopener noreferrer">İlana Git ↗</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Bind carousel counter & lightbox click
+        const byId = Object.fromEntries(rows.map(x => [x.id, x]));
+        listEl.querySelectorAll('.carousel').forEach(el => {
+          const id = el.dataset.id;
+          const total = (byId[id].photos || []).length;
+          el.addEventListener('scroll', () => {
+            const idx = Math.min(total, Math.max(1, Math.round(el.scrollLeft / el.clientWidth) + 1));
+            const pc = document.getElementById('pc-' + id);
+            if (pc) pc.textContent = `${idx} / ${total}`;
+          }, { passive: true });
+        });
+        listEl.querySelectorAll('.carousel img').forEach(img => {
+          img.addEventListener('click', () => {
+            const item = byId[img.dataset.id];
+            openLightbox(item.photos, Number(img.dataset.pi));
+          });
+        });
       }
 
       document.getElementById('floors').innerHTML = (d.floorPrices || []).map(f => `
-        <tr>
-          <td><strong>${f.neighborhood}</strong></td>
-          <td data-label="1+1">${f.onePlusOne}</td>
-          <td data-label="2+1">${f.twoPlusOne}</td>
-          <td data-label="Kaynak">${f.source}</td>
-        </tr>
+        <div class="floor-card">
+          <strong>${f.neighborhood}</strong>
+          <div class="floor-line"><span>1+1:</span> ${f.onePlusOne}</div>
+          <div class="floor-line"><span>2+1:</span> ${f.twoPlusOne}</div>
+        </div>
       `).join('');
     }
 
-    ['room', 'source', 'maxPrice', 'hideRough', 'hideTraps'].forEach(id => {
-      document.getElementById(id).addEventListener('change', render);
+    // Bind chips
+    document.querySelectorAll('[data-room]').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('[data-room]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.room = btn.dataset.room;
+        render();
+      };
+    });
+    document.querySelectorAll('[data-price]').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('[data-price]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.maxPrice = Number(btn.dataset.price);
+        render();
+      };
+    });
+    document.querySelectorAll('[data-src]').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('[data-src]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.source = btn.dataset.src;
+        render();
+      };
     });
 
-    document.getElementById('refresh').addEventListener('click', () => {
-      const old = document.querySelector('script[data-dyn]');
-      if (old) old.remove();
-      const s = document.createElement('script');
-      s.src = 'data.js?t=' + Date.now();
-      s.dataset.dyn = '1';
-      s.onload = render;
-      document.body.appendChild(s);
-    });
+    const btnRough = document.getElementById('btnHideRough');
+    btnRough.onclick = () => {
+      state.hideRough = !state.hideRough;
+      btnRough.classList.toggle('active', state.hideRough);
+      btnRough.textContent = state.hideRough ? 'Varoş/Çeper Gizli ✓' : 'Varoş/Çeper Açık';
+      render();
+    };
+    const btnTraps = document.getElementById('btnHideTraps');
+    btnTraps.onclick = () => {
+      state.hideTraps = !state.hideTraps;
+      btnTraps.classList.toggle('active', state.hideTraps);
+      btnTraps.textContent = state.hideTraps ? 'Tuzaklar Gizli ✓' : 'Tuzaklar Açık';
+      render();
+    };
 
     render();
   </script>

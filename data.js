@@ -1,5 +1,5 @@
 window.EMLAK_DATA = {
-  updatedAt: "2026-12-25 19:04",
+  updatedAt: "2026-12-25 19:16",
   budgetTarget: "4.000.000 – 4.250.000 TL (1+1 & 2+1, Başakşehir)",
   sources: [
     { id: "sahibinden", name: "Sahibinden", status: "done", note: "216 ilan → 41 temiz mahalle → 9 bina fotoğrafı incelendi" },
@@ -19,6 +19,7 @@ window.EMLAK_DATA = {
     /* ====== 1. EN İYİLER (BÜTÇE İÇİ ≤ 4.35M & 4.5M EŞİK ONAYLILAR) ====== */
     {
       id: "remax-P58007368",
+      photos: ["images/remax-P58007368-1.webp", "images/remax-P58007368-2.webp", "images/remax-P58007368-3.webp", "images/remax-P58007368-4.jpg"],
       rankScore: 1,
       source: "RE/MAX",
       title: "Spradon Quartz'ta Manzaralı 1+1 (Bütçe İçi En Temiz Bilinen Site)",
@@ -39,6 +40,7 @@ window.EMLAK_DATA = {
     },
     {
       id: "sh-1141716038",
+      photos: ["images/sh-1141716038-1.jpg", "images/sh-1141716038-2.jpg", "images/sh-1141716038-3.jpg", "images/sh-1141716038-4.jpg"],
       rankScore: 2,
       source: "Sahibinden",
       title: "Bahçeşehir 2. Kısım 1+1 Modern Havuzlu Site (Boş, 1 Yaş)",
@@ -59,6 +61,7 @@ window.EMLAK_DATA = {
     },
     {
       id: "sh-1295992524",
+      photos: ["images/sh-1295992524-1.jpg", "images/sh-1295992524-2.jpg", "images/sh-1295992524-3.jpg", "images/sh-1295992524-4.jpg"],
       rankScore: 3,
       source: "Sahibinden",
       title: "Maximoon Evleri 2+1 Kapalı Mutfak Boş Daire (En İyi 2+1)",
@@ -79,6 +82,7 @@ window.EMLAK_DATA = {
     },
     {
       id: "he-75964-3158",
+      photos: ["images/he-75964-3158-1.jpg", "images/he-75964-3158-2.jpg", "images/he-75964-3158-3.jpg", "images/he-75964-3158-4.jpg"],
       rankScore: 4,
       source: "Hepsiemlak",
       title: "Bahçeşehir Köşe Konumlu 1+1 Havuzlu Modern Site (Boş)",
@@ -99,6 +103,7 @@ window.EMLAK_DATA = {
     },
     {
       id: "sh-1355922629",
+      photos: ["images/sh-1355922629-1.jpg", "images/sh-1355922629-2.jpg", "images/sh-1355922629-3.jpg", "images/sh-1355922629-4.jpg"],
       rankScore: 5,
       source: "Sahibinden",
       title: "[4,5M EŞİK — EN İYİ BİNA/SİTE] Bahçekent Emlak Konutları 1+1",
@@ -119,6 +124,7 @@ window.EMLAK_DATA = {
     },
     {
       id: "sh-1334054267",
+      photos: ["images/sh-1334054267-1.jpg", "images/sh-1334054267-2.jpg", "images/sh-1334054267-3.jpg", "images/sh-1334054267-4.jpg"],
       rankScore: 6,
       source: "Sahibinden",
       title: "[4,5M EŞİK — KAT MÜLKİYETLİ] Spradon Quartz Eşyalı 1+1",
@@ -141,6 +147,7 @@ window.EMLAK_DATA = {
     /* ====== 2. ORTA / ŞARTLI ADAYLAR ====== */
     {
       id: "he-72595-3380",
+      photos: ["images/he-72595-3380-1.jpg", "images/he-72595-3380-2.jpg", "images/he-72595-3380-3.jpg", "images/he-72595-3380-4.jpg"],
       rankScore: 12,
       source: "Hepsiemlak",
       title: "Bahçeşehir 2. Kısım 14. Kat 1+1 Rezidans Kule (3,4M)",
@@ -161,6 +168,7 @@ window.EMLAK_DATA = {
     },
     {
       id: "sh-1338817984",
+      photos: ["images/sh-1338817984-1.jpg", "images/sh-1338817984-2.jpg", "images/sh-1338817984-3.jpg", "images/sh-1338817984-4.jpg"],
       rankScore: 13,
       source: "Sahibinden",
       title: "TOKİ Kayaşehir 24. Bölge Yatay Mimari 1+1 (Bahçe Katı)",
@@ -181,6 +189,7 @@ window.EMLAK_DATA = {
     },
     {
       id: "ej-19330562",
+      photos: ["images/ej-19330562-1.jpg", "images/ej-19330562-2.jpg", "images/ej-19330562-3.jpg", "images/ej-19330562-4.jpg"],
       rankScore: 14,
       source: "Emlakjet",
       title: "Bahçeşehir 2. Kısım Sıfır 2+1 Arakat Kiptaş Cepheli",
@@ -201,6 +210,7 @@ window.EMLAK_DATA = {
     },
     {
       id: "he-75964-3373",
+      photos: ["images/he-75964-3373-1.jpg", "images/he-75964-3373-2.jpg", "images/he-75964-3373-3.jpg", "images/he-75964-3373-4.jpg"],
       rankScore: 15,
       source: "Hepsiemlak",
       title: "Sıfır 2+1 Apartman (Başlık 'Akbatı' diyor ama Boğazköy)",
@@ -223,6 +233,7 @@ window.EMLAK_DATA = {
     /* ====== 3. FOTOĞRAFDAN ELENENLER / TUZAKLAR (Varsayılan Gizli) ====== */
     {
       id: "sh-1348967282",
+      photos: ["images/sh-1348967282-1.jpg", "images/sh-1348967282-2.jpg", "images/sh-1348967282-3.jpg", "images/sh-1348967282-4.jpg"],
       rankScore: 81,
       source: "Sahibinden",
       title: "Kale Yapı Bahçeşehir 2+1 [ELENDİ — AI Fotoğraf & Otoparksız]",
@@ -243,6 +254,7 @@ window.EMLAK_DATA = {
     },
     {
       id: "sh-1356995755",
+      photos: ["images/sh-1356995755-1.jpg", "images/sh-1356995755-2.jpg", "images/sh-1356995755-3.jpg", "images/sh-1356995755-4.jpg"],
       rankScore: 82,
       source: "Sahibinden",
       title: "Hayatpark-2 2+1 14. Kat [ELENDİ — Aşırı Yoğun Esenyurt Sınırı]",
@@ -263,6 +275,7 @@ window.EMLAK_DATA = {
     },
     {
       id: "he-72595-3276",
+      photos: ["images/he-72595-3276-1.jpg", "images/he-72595-3276-2.jpg", "images/he-72595-3276-3.jpg", "images/he-72595-3276-4.jpg"],
       rankScore: 83,
       source: "Hepsiemlak",
       title: "Bahçeşehir Butik Site 2+1 [ELENDİ — Eski Sokak Apartmanı + Kiracılı]",
@@ -283,6 +296,7 @@ window.EMLAK_DATA = {
     },
     {
       id: "sh-1356188909",
+      photos: ["images/sh-1356188909-1.jpg", "images/sh-1356188909-2.jpg", "images/sh-1356188909-3.jpg", "images/sh-1356188909-4.jpg"],
       rankScore: 84,
       source: "Sahibinden",
       title: "Kayaşehir 24. Bölge Güzelbağ 1+1 [ELENDİ — Giriş Altı Kot + Borçlu]",
@@ -303,6 +317,7 @@ window.EMLAK_DATA = {
     },
     {
       id: "sh-1357562449",
+      photos: ["images/sh-1357562449-1.jpg", "images/sh-1357562449-2.jpg", "images/sh-1357562449-3.jpg", "images/sh-1357562449-4.jpg"],
       rankScore: 85,
       source: "Sahibinden",
       title: "Kayaşehir 6. Bölge Rumeli Sitesi 1+1 [ELENDİ — Eski Bahçe Katı]",
@@ -323,6 +338,7 @@ window.EMLAK_DATA = {
     },
     {
       id: "ej-20047966",
+      photos: ["images/ej-20047966-1.jpg", "images/ej-20047966-2.jpg", "images/ej-20047966-3.jpg", "images/ej-20047966-4.jpg"],
       rankScore: 90,
       source: "Emlakjet",
       title: "Fuzul Topraktan Başakşehir 3 [TUZAK — Arsa Payı / Peşinat]",
@@ -343,6 +359,7 @@ window.EMLAK_DATA = {
     },
     {
       id: "he-123596-363",
+      photos: ["images/he-123596-363-1.jpg", "images/he-123596-363-2.jpg", "images/he-123596-363-3.jpg", "images/he-123596-363-4.jpg"],
       rankScore: 91,
       source: "Hepsiemlak",
       title: "Güvercintepe 2+1 Y.Giriş [TUZAK — Tapu Yok]",
@@ -365,6 +382,7 @@ window.EMLAK_DATA = {
     /* ====== 4. ÇEPER MAHALLELER (Varsayılan Gizli) ====== */
     {
       id: "ej-20243789",
+      photos: ["images/ej-20243789-1.jpg", "images/ej-20243789-2.jpg", "images/ej-20243789-3.jpg", "images/ej-20243789-4.jpg"],
       rankScore: 60,
       source: "Emlakjet",
       title: "Altınşehir 2+1 Asansörlü Otoparklı Eşyalı",
@@ -385,6 +403,7 @@ window.EMLAK_DATA = {
     },
     {
       id: "remax-P27745363",
+      photos: ["images/remax-P27745363-1.webp", "images/remax-P27745363-2.webp", "images/remax-P27745363-3.webp", "images/remax-P27745363-4.jpg"],
       rankScore: 61,
       source: "RE/MAX",
       title: "Güvercintepe 2+1 Bahçe Katı",
@@ -405,6 +424,7 @@ window.EMLAK_DATA = {
     },
     {
       id: "ej-20123233",
+      photos: ["images/ej-20123233-1.jpg", "images/ej-20123233-2.jpg", "images/ej-20123233-3.jpg", "images/ej-20123233-4.jpg"],
       rankScore: 62,
       source: "Emlakjet",
       title: "Güvercintepe 2+1 Arakat (Sevim İnş)",
@@ -427,6 +447,7 @@ window.EMLAK_DATA = {
     /* ====== 5. BÜTÇE ÜSTÜ BANKA / KURUMSAL REFERANS ====== */
     {
       id: "intengo-18727",
+      photos: ["images/intengo-18727-1.jpg", "images/intengo-18727-2.jpg", "images/intengo-18727-3.jpg", "images/intengo-18727-4.jpg"],
       rankScore: 70,
       source: "VakıfBank (Intengo)",
       title: "Kayabaşı TOKİ 3. Bölge Sedef Sitesi 2+1 (En Ucuz Banka İlanı)",
