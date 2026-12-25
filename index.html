@@ -374,9 +374,10 @@
       </div>
       <div class="chip-row" id="regionChips">
         <button class="chip active" data-region="all">Tüm İstanbul (En İyiden)</button>
+        <button class="chip" data-region="saglam">Sağlam Zemin · Merkez</button>
         <button class="chip" data-region="basaksehir">Başakşehir</button>
-        <button class="chip" data-region="avrupa">Avrupa Fırsat</button>
-        <button class="chip" data-region="anadolu">Anadolu Fırsat</button>
+        <button class="chip" data-region="avrupa">Avrupa</button>
+        <button class="chip" data-region="anadolu">Anadolu</button>
         <button class="chip" data-region="banka">Banka İhale</button>
       </div>
       <div class="chip-row" id="primaryChips">
@@ -477,7 +478,8 @@
 
       const rows = d.listings
         .filter(x => {
-          if (state.region !== 'all' && x.region !== state.region) return false;
+          if (state.region === 'saglam' && !x.safeCentral) return false;
+          if (state.region !== 'all' && state.region !== 'saglam' && x.region !== state.region) return false;
           if (state.room !== 'all' && x.rooms !== state.room) return false;
           if (x.price > state.maxPrice) return false;
           if (state.hideRough && x.isRoughArea) return false;
