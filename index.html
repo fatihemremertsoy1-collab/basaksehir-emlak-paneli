@@ -6,7 +6,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>İstanbul Seçilmiş Emlak (≤10 Yaş · Asansörlü)</title>
+  <title>≤ 4M TL · ≤10 Yaş · Asansörlü İstanbul Emlak</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -372,25 +372,23 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="head-row">
-        <h1>≤10 Yaş · Asansörlü · Seçili İlçeler</h1>
+        <h1>≤ 4M TL · ≤10 Yaş · Asansörlü</h1>
         <span class="count" id="count"></span>
       </div>
       <div class="chip-row" id="regionChips">
         <button class="chip active" data-region="all">Tümü (En Rasyonel)</button>
+        <button class="chip" data-region="merkez_avrupa">GOP · Şişli · Bahçelievler · Esenler · K.Çekmece</button>
         <button class="chip" data-region="kagithane_eyup">Kağıthane · Eyüp</button>
         <button class="chip" data-region="basaksehir">Başakşehir</button>
-        <button class="chip" data-region="merkez_avrupa">Şişli · GOP</button>
-        <button class="chip" data-region="anadolu_merkez">Ümraniye · Üsküdar · Kadıköy</button>
       </div>
       <div class="chip-row" id="primaryChips">
         <button class="chip active" data-room="all">Tüm Odalar</button>
         <button class="chip" data-room="1+1">1+1</button>
         <button class="chip" data-room="2+1">2+1</button>
         <div class="sep"></div>
-        <button class="chip" data-price="4000000">≤ 4M</button>
-        <button class="chip" data-price="4250000">≤ 4,25M</button>
-        <button class="chip" data-price="4350000">≤ 4,35M</button>
-        <button class="chip active" data-price="4550000">≤ 4,55M</button>
+        <button class="chip" data-price="3500000">≤ 3,5M</button>
+        <button class="chip active" data-price="4000000">≤ 4M</button>
+        <button class="chip" data-price="4550000">≤ 4,55M (Eski Kayıtlar)</button>
       </div>
     </div>
   </header>
@@ -416,14 +414,14 @@
     </div>
   </div>
 
-  <script src="data.js?v=202612252124"></script>
+  <script src="data.js?v=202612252138"></script>
   <script>
     const fmt = (n) => new Intl.NumberFormat('tr-TR').format(n) + ' TL';
 
     const state = {
       region: 'all',
       room: 'all',
-      maxPrice: 4550000
+      maxPrice: 4000000
     };
 
     const lbState = { photos: [], idx: 0 };
