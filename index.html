@@ -7,38 +7,42 @@
   <style>
     * { box-sizing: border-box; }
     body {
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
       background: #fff;
       color: #111;
       margin: 0;
-      padding: 20px;
+      padding: 18px;
       font-size: 14px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
     .wrap { max-width: 1200px; margin: 0 auto; }
     h1 { font-size: 20px; margin: 0 0 4px 0; }
-    .meta { color: #555; font-size: 13px; margin-bottom: 14px; }
+    .meta { color: #555; font-size: 12px; margin-bottom: 12px; }
     .bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
       padding: 10px 0;
       border-top: 1px solid #ddd;
       border-bottom: 1px solid #ddd;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     select, button {
-      padding: 5px 8px;
-      font-size: 13px;
+      padding: 7px 10px;
+      font-size: 14px;
       border: 1px solid #bbb;
+      border-radius: 4px;
       background: #fff;
       color: #111;
     }
-    button { cursor: pointer; background: #f5f5f5; }
-    button:hover { background: #eaeaea; }
-    label { font-size: 13px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
-    .count { margin-left: auto; color: #555; font-size: 13px; }
+    button { cursor: pointer; background: #f3f3f3; font-weight: 600; }
+    button:hover { background: #e8e8e8; }
+    label { font-size: 13px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    label input { width: 16px; height: 16px; }
+    .count { margin-left: auto; color: #555; font-size: 13px; font-weight: 600; }
+
+    .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -53,17 +57,112 @@
     th { background: #f5f5f5; font-size: 12px; color: #333; white-space: nowrap; }
     tr.ok { background: #f3fbf5; }
     tr.trap { color: #777; background: #fafafa; }
-    .price { font-weight: bold; white-space: nowrap; }
-    .link { color: #0b57d0; text-decoration: none; white-space: nowrap; font-weight: bold; }
+    .price { font-weight: 700; white-space: nowrap; }
+    .link {
+      display: inline-block;
+      color: #0b57d0;
+      text-decoration: none;
+      white-space: nowrap;
+      font-weight: 700;
+    }
     .link:hover { text-decoration: underline; }
     .sub { color: #555; font-size: 12px; display: block; margin-top: 2px; }
     h2 { font-size: 15px; margin: 20px 0 8px 0; }
-    .empty { padding: 20px; border: 1px solid #ddd; color: #555; }
+    .empty { padding: 18px; border: 1px solid #ddd; color: #555; }
+
+    /* Mobil görünüm: yatay kaydırmasız, düz liste */
+    @media (max-width: 768px) {
+      body { padding: 12px; font-size: 14px; }
+      h1 { font-size: 18px; }
+      .bar { gap: 8px; }
+      .bar select { flex: 1 1 calc(50% - 4px); font-size: 15px; padding: 8px; }
+      .bar button { flex: 1 1 100%; padding: 9px; font-size: 15px; }
+      .count { margin-left: 0; width: 100%; padding-top: 2px; }
+
+      table.listings thead { display: none; }
+      table.listings, table.listings tbody, table.listings tr, table.listings td {
+        display: block;
+        width: 100%;
+      }
+      table.listings tr {
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        background: #fff;
+      }
+      table.listings tr.ok { background: #f3fbf5; border-color: #9fd3ad; }
+      table.listings td {
+        border: none;
+        padding: 3px 0;
+      }
+      table.listings td[data-k="rank"] {
+        display: inline;
+        font-weight: 700;
+        color: #555;
+        margin-right: 6px;
+      }
+      table.listings td[data-k="price"] {
+        display: inline;
+        font-size: 17px;
+      }
+      table.listings td[data-k="room"],
+      table.listings td[data-k="m2"] {
+        display: inline-block;
+        margin: 4px 6px 4px 0;
+        padding: 2px 7px;
+        background: #f0f0f0;
+        border-radius: 4px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      table.listings td[data-k="loc"] { margin-top: 4px; font-size: 14px; }
+      table.listings td[data-k="floor"] { color: #333; font-size: 13px; }
+      table.listings td[data-k="note"] {
+        margin-top: 6px;
+        padding-top: 6px;
+        border-top: 1px solid #e5e5e5;
+        font-size: 13px;
+      }
+      table.listings td[data-k="src"] {
+        font-size: 12px;
+        color: #666;
+        margin-top: 4px;
+      }
+      table.listings td[data-k="link"] { margin-top: 8px; }
+      table.listings td[data-k="link"] .link {
+        display: block;
+        text-align: center;
+        padding: 10px;
+        background: #0b57d0;
+        color: #fff;
+        border-radius: 5px;
+        font-size: 14px;
+      }
+
+      table.floors thead { display: none; }
+      table.floors, table.floors tbody, table.floors tr, table.floors td {
+        display: block;
+        width: 100%;
+      }
+      table.floors tr {
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 8px 10px;
+        margin-bottom: 8px;
+      }
+      table.floors td { border: none; padding: 2px 0; font-size: 13px; }
+      table.floors td[data-label]::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: #444;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>Başakşehir Satılık 1+1 / 2+1 — En İyiden Sıralı Liste</h1>
+    <h1>Başakşehir Satılık 1+1 / 2+1 — En İyiden Sıralı</h1>
     <div class="meta" id="meta"></div>
 
     <div class="bar">
@@ -78,7 +177,7 @@
       <select id="maxPrice">
         <option value="4250000">≤ 4.250.000 TL</option>
         <option value="4350000">≤ 4.350.000 TL</option>
-        <option value="4550000" selected>≤ 4.550.000 TL (4,5M Eşik Dahil)</option>
+        <option value="4550000" selected>≤ 4.550.000 TL (4,5M Dahil)</option>
         <option value="999999999">Tümü</option>
       </select>
       <label><input type="checkbox" id="hideRough" checked /> Varoş/Çeper Gizle</label>
@@ -87,20 +186,22 @@
       <span class="count" id="count"></span>
     </div>
 
-    <div id="tableWrap"></div>
+    <div id="tableWrap" class="table-scroll"></div>
 
     <h2>Merkez / Düzenli Mahalle Taban Fiyatları</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Mahalle</th>
-          <th>1+1 En Düşük</th>
-          <th>2+1 En Düşük</th>
-          <th>Kaynak</th>
-        </tr>
-      </thead>
-      <tbody id="floors"></tbody>
-    </table>
+    <div class="table-scroll">
+      <table class="floors">
+        <thead>
+          <tr>
+            <th>Mahalle</th>
+            <th>1+1 En Düşük</th>
+            <th>2+1 En Düşük</th>
+            <th>Kaynak</th>
+          </tr>
+        </thead>
+        <tbody id="floors"></tbody>
+      </table>
+    </div>
   </div>
 
   <script src="data.js"></script>
@@ -120,7 +221,7 @@
       const d = window.EMLAK_DATA;
       if (!d) return;
 
-      const statusText = d.sources.map(s => `${s.name}: ${s.status === 'done' ? 'Bitti' : 'Taranıyor'}`).join(' | ');
+      const statusText = d.sources.map(s => `${s.name}: ${s.status === 'done' ? 'Bitti' : 'Taranıyor'}`).join(' · ');
       document.getElementById('meta').textContent = `Güncelleme: ${d.updatedAt} — ${statusText}`;
 
       const srcSel = document.getElementById('source');
@@ -153,10 +254,10 @@
 
       const wrap = document.getElementById('tableWrap');
       if (!rows.length) {
-        wrap.innerHTML = `<div class="empty">Bu filtrede ilan yok. "Varoş/Çeper Gizle"yi kaldırabilir veya Sahibinden sonuçları gelince Yenile'ye basabilirsin.</div>`;
+        wrap.innerHTML = `<div class="empty">Bu filtrede ilan yok.</div>`;
       } else {
         wrap.innerHTML = `
-          <table>
+          <table class="listings">
             <thead>
               <tr>
                 <th>#</th>
@@ -172,19 +273,19 @@
             </thead>
             <tbody>
               ${rows.map((x, idx) => {
-                const m2 = x.grossM2 ? (x.netM2 ? `${x.grossM2}/${x.netM2}` : `${x.grossM2}`) : '-';
+                const m2 = x.grossM2 ? (x.netM2 ? `${x.grossM2}/${x.netM2} m²` : `${x.grossM2} m²`) : '-';
                 const cls = x.visualCheck === 'approved' ? 'ok' : (x.isTrap ? 'trap' : '');
                 return `
                   <tr class="${cls}">
-                    <td>${idx + 1}</td>
-                    <td class="price">${fmt(x.price)}</td>
-                    <td>${x.rooms}</td>
-                    <td>${m2}</td>
-                    <td><strong>${x.neighborhood}</strong><span class="sub">${x.siteName || x.title}</span></td>
-                    <td>${x.floor || '-'}<span class="sub">${x.buildingAge || ''}</span></td>
-                    <td>${x.visualNote || ''}<span class="sub">${x.deedCredit || ''}</span></td>
-                    <td>${x.source}</td>
-                    <td><a class="link" href="${x.url}" target="_blank" rel="noopener noreferrer">Aç ↗</a></td>
+                    <td data-k="rank">#${idx + 1}</td>
+                    <td data-k="price" class="price">${fmt(x.price)}</td>
+                    <td data-k="room">${x.rooms}</td>
+                    <td data-k="m2">${m2}</td>
+                    <td data-k="loc"><strong>${x.neighborhood}</strong><span class="sub">${x.siteName || x.title}</span></td>
+                    <td data-k="floor">${x.floor || '-'} · ${x.buildingAge || '-'}</td>
+                    <td data-k="note">${x.visualNote || ''}<span class="sub">${x.deedCredit || ''}</span></td>
+                    <td data-k="src">Kaynak: ${x.source}</td>
+                    <td data-k="link"><a class="link" href="${x.url}" target="_blank" rel="noopener noreferrer">İlana Git ↗</a></td>
                   </tr>
                 `;
               }).join('')}
@@ -196,9 +297,9 @@
       document.getElementById('floors').innerHTML = (d.floorPrices || []).map(f => `
         <tr>
           <td><strong>${f.neighborhood}</strong></td>
-          <td>${f.onePlusOne}</td>
-          <td>${f.twoPlusOne}</td>
-          <td>${f.source}</td>
+          <td data-label="1+1">${f.onePlusOne}</td>
+          <td data-label="2+1">${f.twoPlusOne}</td>
+          <td data-label="Kaynak">${f.source}</td>
         </tr>
       `).join('');
     }
