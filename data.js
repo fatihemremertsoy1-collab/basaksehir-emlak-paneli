@@ -1,23 +1,23 @@
 window.EMLAK_DATA = {
-  "updatedAt": "2026-12-25 22:05",
-  "budgetTarget": "SADECE Kapalı/Ayrı Mutfak · ≤ 4M TL · ≤10 Yaş · Asansörlü",
+  "updatedAt": "2026-12-25 22:22",
+  "budgetTarget": "SADECE Küçükçekmece Gölü Doğusu · Kapalı Mutfak · ≤ 4M TL · ≤10 Yaş · Asansörlü",
   "sources": [
     {
       "id": "clean",
-      "name": "Kapalı Mutfak Havuzu: ≤4M (14 ilan) · Toplam (17 ilan) · he-152700-1311 (ham/kapısız mutfak) elendi",
+      "name": "Bahçeşehir 2. Kısım / Esenyurt sınırı 8 ilan çıkarıldı · ≤4M: 7 ilan · Toplam: 9 ilan",
       "status": "done"
     }
   ],
   "floorPrices": [
     {
+      "neighborhood": "Başakşehir Merkez / Kayaşehir (Bahçeşehir 2. Kısım çıkarıldı)",
+      "onePlusOne": "≤4M'de 0 ilan (Bahçeşehir 2. Kısım / Esenyurt sınırı tamamen çıkarıldı)",
+      "twoPlusOne": "≤4M'de 0 ilan"
+    },
+    {
       "neighborhood": "Kadıköy · Üsküdar · Ümraniye (Kapalı Mutfak, ≤4M, ≤10 Yaş + Asansörlü)",
       "onePlusOne": "0 ilan (Sahibinden, Emlakjet, Hepsiemlak tamamında 0)",
       "twoPlusOne": "0 ilan (tamamında 0)"
-    },
-    {
-      "neighborhood": "Tarama Özeti (İzinli İlçeler, Kapalı Mutfak, 1. Kat+)",
-      "onePlusOne": "Sahibinden: 27 net aday · Emlakjet: 12 ilan (1 yeni Merkez) · Hepsiemlak: 5 krediye uygun ilan",
-      "twoPlusOne": "Çoğunluk Bahçeşehir 2. Kısım (Kale Yapı), Esenler Fatih ve Küçükçekmece"
     },
     {
       "neighborhood": "Kağıthane · Şişli · Eyüpsultan · GOP (Kapalı Mutfak)",
@@ -28,11 +28,6 @@ window.EMLAK_DATA = {
       "neighborhood": "Küçükçekmece · Esenler · Bahçelievler (Kapalı Mutfak)",
       "onePlusOne": "3.600.000–4.000.000 TL (İnönü 1 yaş / Söğütlü Çeşme / Kanarya)",
       "twoPlusOne": "3.800.000–3.850.000 TL (Esenler 5 yaş boş / Bahçelievler 70 m² teraslı)"
-    },
-    {
-      "neighborhood": "Başakşehir · Bahçeşehir 2. Kısım (Kapalı Mutfak)",
-      "onePlusOne": "≤4M'de 0 ilan",
-      "twoPlusOne": "2.985.000–3.780.000 TL (Kale Yapı / Hayatpark-2) · 4.350.000 TL (Maximoon)"
     }
   ],
   "listings": [
@@ -128,7 +123,7 @@ window.EMLAK_DATA = {
     },
     {
       "id": "sh-1255193604",
-      "rankScore": 5,
+      "rankScore": 4,
       "region": "merkez_avrupa",
       "maxAge": 8,
       "hasElevator": true,
@@ -158,7 +153,7 @@ window.EMLAK_DATA = {
     },
     {
       "id": "sh-1344216323",
-      "rankScore": 6,
+      "rankScore": 5,
       "region": "merkez_avrupa",
       "maxAge": 5,
       "hasElevator": true,
@@ -187,188 +182,8 @@ window.EMLAK_DATA = {
       ]
     },
     {
-      "id": "ej-20212972",
-      "rankScore": 7,
-      "region": "basaksehir",
-      "maxAge": 8,
-      "hasElevator": true,
-      "source": "Emlakjet",
-      "title": "Bahçeşehir 2. Kısım — 88 m² Net, BOŞ, Otoparklı, Kapalı Mutfak 2+1 (3,35M)",
-      "neighborhood": "Başakşehir · Bahçeşehir 2. Kısım",
-      "siteName": "5 Katlı Apartman (Asansör + Açık Otopark, Aidat 250 TL)",
-      "rooms": "2+1",
-      "price": 3350000,
-      "grossM2": 100,
-      "netM2": 88,
-      "floor": "1. Kat / 5",
-      "buildingAge": "6-10 yaş",
-      "deedCredit": "Kat Mülkiyetli · Krediye Uygun · BOŞ · Balkon + Otopark",
-      "visualCheck": "caution",
-      "visualNote": "Gerçekçi fotoğraflı, BOŞ, 88 m² net, kapalı mutfak + balkon + açık otopark + 250 TL aidat (3,35M). Eksisi: Banyo/mutfak biraz klasik (8-10 yaş), site değil, ada/parsel (1774/15) sınırı kontrol edilmeli.",
-      "isTrap": false,
-      "isRoughArea": false,
-      "url": "https://www.emlakjet.com/ilan/merkezi-konumda-satili-21-arakat-daire-krediye-uygun-20212972",
-      "photos": [
-        "images/ej-20212972-1.jpg",
-        "images/ej-20212972-2.jpg",
-        "images/ej-20212972-3.jpg",
-        "images/ej-20212972-4.jpg"
-      ],
-      "closedKitchen": true
-    },
-    {
-      "id": "sh-1356030922",
-      "rankScore": 8,
-      "region": "basaksehir",
-      "maxAge": 8,
-      "hasElevator": true,
-      "closedKitchen": true,
-      "source": "Sahibinden",
-      "title": "Bahçeşehir 2. Kısım — 88 m² Net, BOŞ, Açık Otoparklı, Kapalı Mutfak 2+1 (3,39M)",
-      "neighborhood": "Başakşehir · Bahçeşehir 2. Kısım (Kale Yapı)",
-      "siteName": "4 Katlı Apartman (Asansör + Açık Otopark)",
-      "rooms": "2+1",
-      "price": 3390000,
-      "grossM2": 105,
-      "netM2": 88,
-      "floor": "1. Kat / 4",
-      "buildingAge": "6-10 yaş",
-      "deedCredit": "Kat Mülkiyetli · Krediye Uygun · BOŞ · Açık Otopark · Kapalı Mutfak",
-      "visualCheck": "caution",
-      "visualNote": "88 m² net 1. kat, Kat Mülkiyetli, BOŞ, açık otoparklı, bakımlı iç mekan ve doğrulanmış kapalı mutfak (3,39M). Eksisi: Site değil Kale Yapı sokak binası, dış cephe fotosu yok — ada/parsel ve sokak yerinde görülmeli.",
-      "isTrap": false,
-      "isRoughArea": false,
-      "url": "https://www.sahibinden.com/ilan/emlak-konut-satilik-bahcesehir-de-2-plus1-katilim-finansmanlari-krediye-uygun-daire-1356030922/detay",
-      "photos": [
-        "images/sh-1356030922-1.jpg",
-        "images/sh-1356030922-2.jpg",
-        "images/sh-1356030922-3.jpg",
-        "images/sh-1356030922-4.jpg"
-      ]
-    },
-    {
-      "id": "ej-20221087",
-      "rankScore": 9,
-      "region": "basaksehir",
-      "maxAge": 8,
-      "hasElevator": true,
-      "source": "Emlakjet",
-      "title": "Bahçeşehir 2. Kısım — 90 m² Net, BOŞ, Kapalı Mutfak + Balkon 2+1 (3,78M)",
-      "neighborhood": "Başakşehir · Bahçeşehir 2. Kısım",
-      "siteName": "4 Katlı Apartman (Asansörlü)",
-      "rooms": "2+1",
-      "price": 3780000,
-      "grossM2": 100,
-      "netM2": 90,
-      "floor": "4. Kat / 4",
-      "buildingAge": "6-10 yaş",
-      "deedCredit": "Kat Mülkiyetli · Krediye Uygun · BOŞ · Kapalı Mutfak",
-      "visualCheck": "caution",
-      "visualNote": "Yeni boyalı, duvar çıtalı, granit tezgahlı kapalı mutfak + balkon + 90 m² net BOŞ 2+1. Eksisi: 4/4 son kat, site değil (Kale Yapı ilanı — tam lokasyon ve dış cephe yerinde görülmeli).",
-      "isTrap": false,
-      "isRoughArea": false,
-      "url": "https://www.emlakjet.com/ilan/kale-yapi-bahcesehir-den-krediye-uygun-21-full-on-cephe-daire-20221087",
-      "photos": [
-        "images/ej-20221087-1.jpg",
-        "images/ej-20221087-2.jpg",
-        "images/ej-20221087-3.jpg",
-        "images/ej-20221087-4.jpg"
-      ],
-      "closedKitchen": true
-    },
-    {
-      "id": "ej-20052062",
-      "rankScore": 10,
-      "region": "basaksehir",
-      "maxAge": 8,
-      "hasElevator": true,
-      "closedKitchen": true,
-      "source": "Emlakjet",
-      "title": "Bahçeşehir 2. Kısım — 80 m² Net, BOŞ, Kat Mülkiyetli, Kapalı Mutfak 2+1 (3,49M)",
-      "neighborhood": "Başakşehir · Bahçeşehir 2. Kısım (Kale Yapı)",
-      "siteName": "4 Katlı Apartman (Asansörlü)",
-      "rooms": "2+1",
-      "price": 3490000,
-      "grossM2": 90,
-      "netM2": 80,
-      "floor": "4. Kat / 4",
-      "buildingAge": "6-10 yaş",
-      "deedCredit": "Kat Mülkiyetli · Krediye Uygun · BOŞ · Kapalı Mutfak",
-      "visualCheck": "caution",
-      "visualNote": "Gerçek daire yapısı, hole açılan kapılı kapalı mutfak + kombi/kapalı balkon doğrulandı; BOŞ ve Kat Mülkiyetli. Eksisi: Son kat (4/4), koyu gri duvarlar, dış cephe fotosu yok ve açıklamada hafif AI obje rötuşu notu var.",
-      "isTrap": false,
-      "isRoughArea": false,
-      "url": "https://www.emlakjet.com/ilan/kale-yapi-bahcesehirden-satilik-21-krediye-uygun-daire-20052062",
-      "photos": [
-        "images/ej-20052062-1.jpg",
-        "images/ej-20052062-2.jpg",
-        "images/ej-20052062-3.jpg",
-        "images/ej-20052062-4.jpg"
-      ]
-    },
-    {
-      "id": "sh-1345079730",
-      "rankScore": 11,
-      "region": "basaksehir",
-      "maxAge": 8,
-      "hasElevator": true,
-      "closedKitchen": true,
-      "source": "Sahibinden",
-      "title": "Bahçeşehir 2. Kısım — 85 m² Net, 3. Ara Kat, Balkonlu, Kapalı Mutfak 2+1 (3,49M)",
-      "neighborhood": "Başakşehir · Bahçeşehir 2. Kısım (Kale Yapı)",
-      "siteName": "5 Katlı Apartman (Asansörlü, Otopark Yok)",
-      "rooms": "2+1",
-      "price": 3490000,
-      "grossM2": 90,
-      "netM2": 85,
-      "floor": "3. Kat / 5",
-      "buildingAge": "6-10 yaş",
-      "deedCredit": "Kat Mülkiyetli · Krediye Uygun · Kiracılı · Balkonlu · Kapalı Mutfak",
-      "visualCheck": "caution",
-      "visualNote": "Gerçek ara kat (3/5) 85 m² net, Kat Mülkiyetli, balkonlu ve kapalı mutfaklı (3,49M). Eksisi: Kiracılı, otoparksız, dış cephe fotosu yok ve AI fotoğraf iyileştirme uyarısı var.",
-      "isTrap": false,
-      "isRoughArea": false,
-      "url": "https://www.sahibinden.com/ilan/emlak-konut-satilik-yatirim-ve-oturuma-uygun-2-plus1-balkonlu-asansorlu-satilik-daire-1345079730/detay",
-      "photos": [
-        "images/sh-1345079730-1.jpg",
-        "images/sh-1345079730-2.jpg",
-        "images/sh-1345079730-3.jpg",
-        "images/sh-1345079730-4.jpg"
-      ]
-    },
-    {
-      "id": "sh-1356620723",
-      "rankScore": 12,
-      "region": "basaksehir",
-      "maxAge": 1,
-      "hasElevator": true,
-      "closedKitchen": true,
-      "source": "Sahibinden",
-      "title": "Bahçeşehir 2. Kısım — Hayatpark-2 Sitesi, 1 Yaş, BOŞ, Kapalı Mutfak 2+1 (3,6M)",
-      "neighborhood": "Başakşehir · Bahçeşehir 2. Kısım (Hayatpark-2)",
-      "siteName": "Hayat Park 1/2 (30+ Katlı Site, Kapalı Havuz/Fitness/Otopark)",
-      "rooms": "2+1",
-      "price": 3600000,
-      "grossM2": 118,
-      "netM2": 95,
-      "floor": "22. Kat / 30+",
-      "buildingAge": "1 yaş",
-      "deedCredit": "Kat İrtifaklı · Krediye Uygun · BOŞ · 2 Banyo · Kapalı Mutfak",
-      "visualCheck": "caution",
-      "visualNote": "1 yaşında, 95 m² net, 2 banyolu, kapalı mutfak + kapalı havuz/otopark + BOŞ (3,6M). DİKKAT: Esenyurt/Akbatı/Evren Oto Sanayi sınırında aşırı yoğun 30+ katlı kule kümesi, Kat İrtifakı ve belirtilmemiş yüksek aidat.",
-      "isTrap": false,
-      "isRoughArea": false,
-      "url": "https://www.sahibinden.com/ilan/emlak-konut-satilik-bahcesehir-hayatpark-2-de-satilik-ici-luks-yapili-2-plus1-1356620723/detay",
-      "photos": [
-        "images/sh-1356620723-1.jpg",
-        "images/sh-1356620723-2.jpg",
-        "images/sh-1356620723-3.jpg",
-        "images/sh-1356620723-4.jpg"
-      ]
-    },
-    {
       "id": "he-129706-656",
-      "rankScore": 13,
+      "rankScore": 6,
       "region": "merkez_avrupa",
       "maxAge": 0,
       "hasElevator": true,
@@ -398,7 +213,7 @@ window.EMLAK_DATA = {
     },
     {
       "id": "sh-1357045056",
-      "rankScore": 14,
+      "rankScore": 7,
       "region": "merkez_avrupa",
       "maxAge": 0,
       "hasElevator": true,
@@ -427,38 +242,8 @@ window.EMLAK_DATA = {
       ]
     },
     {
-      "id": "ej-17989780",
-      "rankScore": 15,
-      "region": "basaksehir",
-      "maxAge": 8,
-      "hasElevator": true,
-      "source": "Emlakjet",
-      "title": "Bahçeşehir 2. Kısım — 2,985M TL 90 m² Net 2+1 (ŞÜPHELİ UCUZ — TEYİT ŞART)",
-      "neighborhood": "Başakşehir · Bahçeşehir 2. Kısım",
-      "siteName": "6 Katlı Apartman (Asansörlü)",
-      "rooms": "2+1",
-      "price": 2985000,
-      "grossM2": 105,
-      "netM2": 90,
-      "floor": "3. Kat / 6",
-      "buildingAge": "6-10 yaş",
-      "deedCredit": "Kat Mülkiyetli · Krediye Uygun · Kiracılı/Boş Çelişkili",
-      "visualCheck": "caution",
-      "visualNote": "DİKKAT: Esenyurt emlakçısından 'alternatif planlar mevcut' ibareli 2,985M TL ilan — olta/emsal ilan riski yüksek, gitmeden gerçek tapu/konum sorulmalı.",
-      "isTrap": false,
-      "isRoughArea": false,
-      "url": "https://www.emlakjet.com/ilan/bahcesehir-akbati-merkezde-lux-tasarimi-ile-satilik-21-arakat-17989780",
-      "photos": [
-        "images/ej-17989780-1.jpg",
-        "images/ej-17989780-2.jpg",
-        "images/ej-17989780-3.jpg",
-        "images/ej-17989780-4.jpg"
-      ],
-      "closedKitchen": true
-    },
-    {
       "id": "ej-19722654",
-      "rankScore": 16,
+      "rankScore": 8,
       "region": "merkez_avrupa",
       "maxAge": 5,
       "hasElevator": true,
@@ -488,7 +273,7 @@ window.EMLAK_DATA = {
     },
     {
       "id": "ej-20214632",
-      "rankScore": 17,
+      "rankScore": 9,
       "region": "kagithane_eyup",
       "safeCentral": true,
       "source": "Emlakjet",
@@ -513,37 +298,6 @@ window.EMLAK_DATA = {
         "images/ej-20214632-3.jpg",
         "images/ej-20214632-4.jpg"
       ],
-      "maxAge": 8,
-      "hasElevator": true,
-      "closedKitchen": true
-    },
-    {
-      "id": "sh-1295992524",
-      "photos": [
-        "images/sh-1295992524-1.jpg",
-        "images/sh-1295992524-2.jpg",
-        "images/sh-1295992524-3.jpg",
-        "images/sh-1295992524-4.jpg"
-      ],
-      "rankScore": 18,
-      "region": "basaksehir",
-      "source": "Sahibinden",
-      "title": "Maximoon Evleri — 107 m² Net Kapalı Mutfak BOŞ 2+1",
-      "neighborhood": "Başakşehir · Bahçeşehir 2. Kısım",
-      "siteName": "Maximoon Evleri (22 Katlı Site, Kapalı Otopark)",
-      "rooms": "2+1",
-      "price": 4350000,
-      "grossM2": 136,
-      "netM2": 107,
-      "floor": "9. Kat / 22",
-      "buildingAge": "6-10 yaş",
-      "deedCredit": "Kat İrtifaklı · Krediye Uygun · BOŞ · Aidat 3.900 TL",
-      "visualCheck": "approved",
-      "visualNote": "BEN OLSAM #6 (EN İYİ 2+1): Maximoon Evleri, 6-10 yaş, 22 katlı ASANSÖRLÜ site, 107 m² net kapalı mutfaklı ferah BOŞ 2+1. Eksisi: Bahçeşehir 2. Kısım sınır koridoru, Kat İrtifakı, 3.900 TL aidat.",
-      "isTrap": false,
-      "isRoughArea": false,
-      "url": "https://www.sahibinden.com/ilan/emlak-konut-satilik-bahcesehir-maximoon-evleri-2-plus1-kapali-mutfak-bos-daire-1295992524/detay",
-      "safeCentral": false,
       "maxAge": 8,
       "hasElevator": true,
       "closedKitchen": true
